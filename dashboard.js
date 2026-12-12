@@ -1,0 +1,14 @@
+const tasks=DB.tasks(),done=tasks.filter(t=>t.done),todo=tasks.filter(t=>!t.done);
+document.getElementById('todo-count').textContent=todo.length;
+document.getElementById('done-count').textContent=done.length;
+document.getElementById('subject-count').textContent=DB.subjects().length;
+const soon=todo.filter(t=>{const diff=(new Date(t.due+'T00:00:00')-new Date(new Date().toDateString()))/86400000;return diff>=0&&diff<=2});
+document.getElementById('due-count').textContent=soon.length;
+const pct=tasks.length?Math.round(done.length/tasks.length*100):0;
+document.getElementById('progress-label').textContent=pct+'%';
+document.getElementById('progress-fill').style.width=pct+'%';
+document.getElementById('progress-text').textContent=tasks.length?`${done.length} tâche(s) terminée(s) sur ${tasks.length}. Continue comme ça !`:'Ajoute ta première tâche pour suivre ta progression.';
+const priority=[...todo].sort((a,b)=>({Haute:0,Moyenne:1,Basse:2}[a.priority]-{Haute:0,Moyenne:1,Basse:2}[b.priority])||a.due.localeCompare(b.due)).slice(0,5);
+document.getElementById('priority-list').innerHTML=priority.length?priority.map(t=>`<div class="task-row"><div class="task-info"><strong>${escapeHTML(t.title)}</strong><small>${escapeHTML(subjectName(t.subjectId))} · ${t.due}</small></div><span class="badge ${t.priority.toLowerCase()}">${t.priority}</span></div>`).join(''):'<div class="empty">Aucune tâche en attente. Bravo ! ♡</div>';
+const deadlines=[...todo].sort((a,b)=>a.due.localeCompare(b.due)).slice(0,4);
+document.getElementById('deadline-list').innerHTML=deadlines.length?deadlines.map(t=>{const diff=Math.ceil((new Date(t.due+'T00:00:00')-new Date(new Date().toDateString()))/86400000);let label=diff<0?'En retard':diff===0?'Aujourd’hui':diff===1?'Demain':`Dans ${diff} jours`;return `<div class="task-row"><div class="task-info"><strong>${escapeHTML(t.title)}</strong><small>${escapeHTML(subjectName(t.subjectId))}</small></div><span class="badge ${diff<=1?'high':''}">${label}</span></div>`}).join(''):'<div class="empty">Pas de prochaine échéance 🌷</div>';
