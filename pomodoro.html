@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="StudyPlanner - organise tes révisions avec douceur."><title>Pomodoro | StudyPlanner</title><link rel="stylesheet" href="css/style.css"></head><body>
+
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="index.html"><div class="brand-mark">🎀</div><div><strong>StudyPlanner</strong><small>your cozy study space</small></div></a>
+  <div><div class="nav-label">Workspace</div><nav class="nav">
+    <a data-page="dashboard" href="index.html"><span>⌂</span> ch3anna w chma3annech</a>
+    <a data-page="subjects" href="matieres.html"><span>♡</span> Matières & tâches</a>
+    <a data-page="planning" href="planning.html"><span>▦</span> Planning</a>
+    <a data-page="pomodoro" href="pomodoro.html"><span>◷</span> i7sib wa9tik </a>
+    <a data-page="stats" href="statistiques.html"><span>✧</span> Statistiques</a>
+  </nav></div>
+  <div class="sidebar-note">✿ Petit rappel : kol 7aja ti5dimha min taw tirte7 3leha. osdom wech 3lik !</div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">A little progress every day ♡</div><h1 class="page-title">i7sib wa9tik</h1><p class="subtitle">w rakiz chwaya</p></div><div class="date-pill" id="today-date"></div></header>
+
+<div class="grid dashboard-grid">
+ <section class="card timer-wrap"><div class="eyebrow" id="timer-mode">FOCUS TIME</div><div class="timer-ring"><div><div class="timer-time" id="timer-display">25:00</div><div class="timer-mode" id="timer-caption">Prêt·e à te concentrer ?</div></div></div>
+ <div class="form-grid" style="max-width:430px;margin:0 auto 15px"><div class="field"><label for="work-minutes">Travail (minutes)</label><input id="work-minutes" type="number" min="1" max="120" value="25"></div><div class="field"><label for="break-minutes">Pause (minutes)</label><input id="break-minutes" type="number" min="1" max="60" value="5"></div><div class="field full"><label for="pomodoro-task">Tâche / matière associée</label><select id="pomodoro-task"><option value="">Session libre</option></select></div></div>
+ <div class="actions" style="justify-content:center"><button class="btn" id="start-timer">Démarrer</button><button class="btn secondary" id="pause-timer">Pause</button><button class="btn ghost" id="reset-timer">Réinitialiser</button></div><p class="muted small" id="timer-feedback" aria-live="polite">Astuce : éloigne les distractions et commence doucement 🌷</p></section>
+ <section class="card"><div class="section-head"><h2>Historique des sessions</h2><span class="badge" id="session-count">0</span></div><div id="session-history"></div></section>
+</div>
+
+</main></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script><script>initShell('pomodoro');</script><script src="js/pomodoro.js"></script></body></html>

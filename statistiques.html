@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="StudyPlanner - organise tes révisions avec douceur."><title>Mes statistiques | StudyPlanner</title><link rel="stylesheet" href="css/style.css"></head><body>
+
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="index.html"><div class="brand-mark">🎀</div><div><strong>StudyPlanner</strong><small>your cozy study space</small></div></a>
+  <div><div class="nav-label">Workspace</div><nav class="nav">
+    <a data-page="dashboard" href="index.html"><span>⌂</span> ch3anna w chma3annech</a>
+    <a data-page="subjects" href="matieres.html"><span>♡</span> Matières & tâches</a>
+    <a data-page="planning" href="planning.html"><span>▦</span> Planning</a>
+    <a data-page="pomodoro" href="pomodoro.html"><span>◷</span> i7sib wa9tik </a>
+    <a data-page="stats" href="statistiques.html"><span>✧</span> Statistiques</a>
+  </nav></div>
+  <div class="sidebar-note">✿ Petit rappel : kol 7aja ti5dimha min taw tirte7 3leha. osdom wech 3lik !</div>
+</aside>
+<main class="main">
+<header class="topbar"><div><div class="eyebrow">A little progress every day ♡</div><h1 class="page-title">Mes statistiques</h1><p class="subtitle">Chnouwa l jaw </p></div><div class="date-pill" id="today-date"></div></header>
+
+<section class="grid stats-grid">
+ <article class="card stat-card"><div class="stat-icon">⏳</div><div class="stat-value" id="total-minutes">0</div><div class="muted small">Minutes étudiées</div></article>
+ <article class="card stat-card"><div class="stat-icon">🌸</div><div class="stat-value" id="completed-total">0</div><div class="muted small">Tâches terminées</div></article>
+ <article class="card stat-card"><div class="stat-icon">✧</div><div class="stat-value" id="completion-rate">0%</div><div class="muted small">Taux de réalisation</div></article>
+ <article class="card stat-card"><div class="stat-icon">🎀</div><div class="stat-value" id="weekly-minutes">0</div><div class="muted small">Minutes cette semaine</div></article>
+</section>
+<div class="grid dashboard-grid"><section class="card"><h2>Temps étudié par matière</h2><div id="subject-chart" class="bar-chart"></div><div id="chart-legend" class="small muted" style="margin-top:15px"></div></section>
+<section class="card"><h2>Stage l wa7ch ♡</h2><p class="muted small">Définis un objectif réaliste de minutes d'étude par semaine.</p><div class="field"><label for="weekly-goal">Objectif (minutes)</label><input id="weekly-goal" type="number" min="30" max="10000" step="30" value="300"></div><div class="goal-row"><span>Progression</span><strong id="goal-label">0 / 300 min</strong></div><div class="progress-track"><div class="progress-fill" id="goal-fill" style="width:0%"></div></div><p class="muted small" id="goal-message"></p></section></div>
+<section class="card" style="margin-top:20px"><h2>Détails par matière</h2><div id="subject-stats" style="margin-top:15px"></div></section>
+
+</main></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script><script>initShell('stats');</script><script src="js/stats.js"></script></body></html>

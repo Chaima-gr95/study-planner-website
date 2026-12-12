@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="StudyPlanner - organise tes révisions avec douceur."><title>Matières & tâches | StudyPlanner</title><link rel="stylesheet" href="css/style.css"></head><body>
+
+<div class="app">
+<aside class="sidebar">
+  <a class="brand" href="index.html"><div class="brand-mark">🎀</div><div><strong>StudyPlanner</strong><small>your cozy study space</small></div></a>
+  <div><div class="nav-label">Workspace</div><nav class="nav">
+    <a data-page="dashboard" href="index.html"><span>⌂</span> ch3anna w chma3annech</a>
+    <a data-page="subjects" href="matieres.html"><span>♡</span> Matières & tâches</a>
+    <a data-page="planning" href="planning.html"><span>▦</span> Planning</a>
+    <a data-page="pomodoro" href="pomodoro.html"><span>◷</span> i7sib wa9tik</a>
+    <a data-page="stats" href="statistiques.html"><span>✧</span> Statistiques</a>
+  </nav></div>
+  <div class="sidebar-note">✿ Petit rappel : kol 7aja ti5dimha min taw tirte7 3leha. osdom wech 3lik !</div>
+</aside>
+<main class="main">
+<header class="topbar">
+  <div><div class="eyebrow">A little progress every day ♡</div>
+  <h1 class="page-title">Matières & tâches</h1>
+  <p class="subtitle">SUBMatières & tâches</p>
+</div><div class="date-pill" id="today-date"></div>
+</header>
+
+<div class="grid dashboard-grid" style="align-items:start">
+ <section class="card"><div class="section-head"><h2>Mes matières</h2><span class="badge" id="subject-total">0 matière(s)</span></div>
+ <form id="subject-form" class="form-grid">
+  <input type="hidden" id="subject-id">
+  <div class="field"><label for="subject-name">Nom de la matière *</label>
+  <input id="subject-name" required maxlength="45" placeholder="Ex. : Algorithmique"></div>
+  <div class="field"><label for="subject-coef">Coefficient (facultatif)</label>
+    <input id="subject-coef" type="number" min="1" max="20" placeholder="Ex. : 2"></div><div class="field">
+      <label for="subject-color">Couleur</label><input id="subject-color" type="color" value="#e99ab6"></div><div class="field" style="align-content:end"><button class="btn" type="submit">Sajali l matiére</button></div></form>
+ <div id="subject-list" class="grid subject-grid" style="margin-top:20px"></div></section>
+ <section class="card"><div class="section-head"><h2>Créer une tâche ✿</h2></div>
+ <form id="task-form" class="form-grid"><input type="hidden" id="task-id">
+ <div class="field full"><label for="task-title">Titre *</label><input id="task-title" required maxlength="80" placeholder="Ex. : Réviser le chapitre 3"></div>
+ <div class="field full"><label for="task-description">Description</label><textarea id="task-description" maxlength="250" placeholder="Quelques détails..."></textarea></div>
+ <div class="field"><label for="task-subject">Matière *</label><select id="task-subject" required></select></div>
+ <div class="field"><label for="task-priority">Priorité</label><select id="task-priority"><option>Haute</option><option selected>Moyenne</option><option>Basse</option></select></div>
+ <div class="field"><label for="task-due">Échéance *</label><input id="task-due" type="date" required></div>
+ <div class="field"><label for="task-duration">Durée estimée (minutes)</label><input id="task-duration" type="number" min="5" max="600" value="30"></div>
+ <div class="field full actions"><button class="btn" type="submit">Ajouter la tâche</button><button class="btn ghost" type="button" id="cancel-edit">Effacer</button></div></form></section>
+</div>
+<section class="card" style="margin-top:20px"><div class="section-head"><h2>Mes tâches</h2><span class="muted small" id="task-total"></span></div>
+ <div class="toolbar"><input id="search-task" type="search" placeholder="⌕ Rechercher une tâche..."><select id="filter-subject"><option value="">Toutes les matières</option></select><select id="filter-priority"><option value="">Toutes les priorités</option><option>Haute</option><option>Moyenne</option><option>Basse</option></select><select id="filter-status"><option value="">Tous les statuts</option><option value="todo">À faire</option><option value="done">Terminées</option></select><select id="sort-task"><option value="date">Trier par échéance</option><option value="priority">Trier par priorité</option></select></div>
+ <div id="task-list" class="task-list"></div></section>
+
+</main></div><div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script><script>initShell('subjects');</script><script src="js/subjects.js"></script></body></html>
